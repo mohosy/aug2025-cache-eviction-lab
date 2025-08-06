@@ -1,0 +1,140 @@
+:root {
+  --bg: #f4f7fc;
+  --panel: #ffffff;
+  --line: #d5e0ef;
+  --ink: #20314a;
+  --muted: #657f9f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 10%, #e8f0ff 0, transparent 36%),
+    radial-gradient(circle at 84% 15%, #efe8ff 0, transparent 32%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+}
+
+.app {
+  width: min(96vw, 1160px);
+  margin: 1rem auto;
+  border: 1px solid #dbe6f4;
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 1rem;
+  box-shadow: 0 10px 24px rgba(20, 47, 86, 0.12);
+}
+
+h1, h2 { margin: 0; }
+
+p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.55rem;
+  margin: 0.85rem 0;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+}
+
+input, select, button {
+  border: 1px solid #b8cbe4;
+  border-radius: 10px;
+  font: inherit;
+  padding: 0.45rem 0.58rem;
+  background: #fbfdff;
+}
+
+input[type="range"] {
+  accent-color: #0d7bf3;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.5rem;
+}
+
+.stats article {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.5rem;
+  background: #fafdff;
+}
+
+.stats h2 {
+  font-size: 0.82rem;
+  color: #617b98;
+}
+
+.stats p {
+  margin: 0.3rem 0 0;
+  color: #123458;
+  font-size: 1.03rem;
+  font-weight: 700;
+}
+
+.cache-view, .timeline { margin-top: 0.75rem; }
+
+.lines {
+  margin-top: 0.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 0.45rem;
+}
+
+.line {
+  border: 1px solid #b7cae4;
+  border-radius: 10px;
+  padding: 0.45rem;
+  background: #f7fbff;
+}
+
+.line .value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.line .meta {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #6b83a3;
+}
+
+.line.hit {
+  border-color: #39af7f;
+  background: #e9fff4;
+}
+
+.line.miss {
+  border-color: #d77979;
+  background: #fff1f1;
+}
+
+pre {
+  margin: 0.35rem 0 0;
+  border: 1px solid #c8d7eb;
+  border-radius: 10px;
+  background: #f7fbff;
+  min-height: 140px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 0.55rem;
+  font: 12px/1.4 "JetBrains Mono", monospace;
+}

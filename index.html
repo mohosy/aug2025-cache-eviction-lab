@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cache Eviction Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Cache Eviction Lab</h1>
+      <p>Interactive simulator for FIFO, LRU, and LFU cache policies with hit/miss analytics.</p>
+    </header>
+
+    <section class="controls">
+      <label>Policy
+        <select id="policy">
+          <option value="fifo">FIFO</option>
+          <option value="lru">LRU</option>
+          <option value="lfu">LFU</option>
+        </select>
+      </label>
+
+      <label>Capacity
+        <input id="capacity" type="range" min="2" max="16" value="6" />
+        <span id="capacityVal">6</span>
+      </label>
+
+      <label>Reference Stream
+        <input id="stream" type="text" value="2,5,2,1,7,2,8,5,7,3,5,2,9,1,7,8" />
+      </label>
+
+      <button id="step">Step</button>
+      <button id="run">Run</button>
+      <button id="reset">Reset</button>
+      <button id="random">Random Stream</button>
+    </section>
+
+    <section class="stats">
+      <article><h2>Pointer</h2><p id="pointer">0 / 0</p></article>
+      <article><h2>Hits</h2><p id="hits">0</p></article>
+      <article><h2>Misses</h2><p id="misses">0</p></article>
+      <article><h2>Hit Rate</h2><p id="hitRate">0%</p></article>
+      <article><h2>Evictions</h2><p id="evictions">0</p></article>
+    </section>
+
+    <section class="cache-view">
+      <h2>Cache Lines</h2>
+      <div id="cacheLines" class="lines"></div>
+    </section>
+
+    <section class="timeline">
+      <h2>Execution Log</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
