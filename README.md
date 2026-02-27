@@ -17,3 +17,5 @@ Demonstrates:
 - State transition visualization
 - Performance metric instrumentation
 - Clear educational UX for OS fundamentals
+
+Temporary reviewability probe.
